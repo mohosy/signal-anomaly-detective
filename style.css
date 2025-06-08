@@ -1,0 +1,120 @@
+:root {
+  --bg: #081018;
+  --panel: #131d2b;
+  --line: #2d425b;
+  --text: #ecf3ff;
+  --muted: #adc0da;
+  --accent: #72f0c7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "General Sans", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 13% 0%, #253a56, #070d14 42%), linear-gradient(180deg, #0b1420, #070c12);
+}
+
+.layout {
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1rem;
+}
+
+.controls,
+.visuals {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.controls {
+  padding: 1rem;
+  display: grid;
+  gap: 0.72rem;
+  align-content: start;
+}
+
+h1 { margin: 0; font-size: clamp(1.2rem, 2.8vw, 1.85rem); }
+p { margin: 0; color: var(--muted); }
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+input,
+button {
+  width: 100%;
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0c1522;
+  color: var(--text);
+  padding: 0.55rem;
+}
+
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.54rem;
+}
+
+.value {
+  justify-self: end;
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0a1421;
+  padding: 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.42;
+}
+
+#alerts {
+  max-height: 220px;
+  overflow: auto;
+}
+
+.alert-item {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #22364d;
+}
+
+.alert-item:last-child { border-bottom: 0; }
+
+.visuals {
+  padding: 0.75rem;
+  display: grid;
+  grid-template-rows: 1fr 210px;
+  gap: 0.65rem;
+}
+
+canvas {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #08111a;
+}
+
+#chart { height: min(68vh, 820px); }
+#heatmap { height: 210px; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .actions { grid-template-columns: 1fr; }
+}
